@@ -11,6 +11,11 @@ class CommandExecutor:
         self.allowed_commands = set(allowed_commands)
         self.timeout = timeout
         self.require_confirmation = require_confirmation
+        self.auto_confirm = False
+
+    def set_auto_confirm(self, enabled: bool) -> None:
+        """Toggle automatic command approval for the current session."""
+        self.auto_confirm = enabled
 
     def _validate_command(self, command: str) -> bool:
         """
@@ -35,9 +40,16 @@ class CommandExecutor:
         if not self._validate_command(command):
             return False, f"Command '{command}' validation failed."
 
-        if self.require_confirmation:
-            user_input = input(f"Execute command: '{command}'? (y/N): ").strip().lower()
-            if user_input != 'y':
+        should_confirm = self.require_confirmation and not self.auto_confirm
+
+        if should_confirm:
+            user_input = input(
+                "Execute command: '{command}'? (y/N, 'a' = always allow this session): "
+            ).strip().lower()
+            if user_input == 'a':
+                self.set_auto_confirm(True)
+                print("Auto-confirm enabled for this session. Future commands will run without prompting.")
+            elif user_input != 'y':
                 return False, "Command execution cancelled by user."
 
         try:

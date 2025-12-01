@@ -1,4 +1,4 @@
-# Johnny Pentest Assistant
+# Flowin Pentest Assistant
 
 This project aims to create an AI-powered pentesting assistant that leverages a Large Language Model (LLM) like Llama to generate, validate, and execute commands for security assessments. The assistant acts as an orchestrator, receiving user input, consulting the LLM for strategic guidance and command suggestions, executing those commands safely, and providing feedback.
 
@@ -21,8 +21,8 @@ This project aims to create an AI-powered pentesting assistant that leverages a 
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/your-username/johnny-pentest-assistant.git
-    cd johnny-pentest-assistant
+    git clone https://github.com/your-username/flowin-pentest-assistant.git
+    cd flowin-pentest-assistant
     ```
 2.  **Create and activate a virtual environment:**
     ```bash

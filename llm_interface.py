@@ -1,5 +1,7 @@
 import requests
 import json
+from typing import Any, Dict
+
 from config import LLM_API_URL, LLM_MODEL_NAME
 
 class LLMInterface:
@@ -7,7 +9,7 @@ class LLMInterface:
         self.api_url = api_url
         self.model_name = model_name
 
-    def query_llm(self, prompt: str) -> dict:
+    def query_llm(self, prompt: str) -> Dict[str, Any]:
         """
         Sends a prompt to the LLM and returns its parsed JSON response.
         Expects the LLM to return a JSON string in its response.
@@ -32,7 +34,10 @@ class LLMInterface:
             # Attempt to parse the LLM's text response as JSON
             try:
                 parsed_response = json.loads(llm_text_response)
-                return parsed_response
+                if isinstance(parsed_response, dict):
+                    return parsed_response
+                print("Warning: Parsed LLM response is not a JSON object.")
+                return {"error": "LLM returned JSON that is not an object", "raw_response": llm_text_response}
             except json.JSONDecodeError:
                 print(f"Warning: LLM response is not a valid JSON string: {llm_text_response}")
                 return {"error": "LLM returned non-JSON response", "raw_response": llm_text_response}
