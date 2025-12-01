@@ -17,6 +17,8 @@ class PentestAssistant:
             "You can suggest commands, analyze output, and have a conversation. "
             "For any request that requires information from the user's local system (e.g., listing files, checking IP addresses, reading files), "
             "you MUST use the 'command' field to get the information. Do not try to answer from memory. "
+            "The user may choose to auto-confirm commands for the current session. If you think a command is needed, include it and briefly explain why. "
+            "Assume commands still require confirmation unless the user explicitly enabled auto-confirm. "
             "ALWAYS respond with a single, valid JSON object. This object MUST contain a 'response' field with your conversational text. "
             "If a command is required, include a 'command' field. If no command is needed, the 'command' field should be omitted.\n\n"
             "Here are some examples of how to respond:\n\n"
@@ -35,6 +37,7 @@ class PentestAssistant:
         print("--- Flowin: Pentest Assistant ---")
         print("Type 'exit' or 'quit' to end the session.")
         print("Type ':help' to see assistant controls (shell passthrough, auto-confirm, etc.).")
+        print("Note: Commands still ask for approval unless you enable auto-confirm (see :help).")
         
         while True:
             try:
@@ -123,6 +126,7 @@ class PentestAssistant:
         print("  :shell <cmd>   - Run an allowed shell command immediately")
         print("  :auto on/off   - Enable or disable auto-confirm for suggested commands")
         print("  :auto          - Show current auto-confirm status")
+        print("\nTip: When asked to confirm a command, enter 'a' to enable auto-confirm for this session.")
 
     def _build_prompt(self, user_input: str) -> str:
         """Create a prompt that includes a trimmed conversation history for context."""

@@ -5,7 +5,8 @@ This project aims to create an AI-powered pentesting assistant that leverages a 
 ## Features
 
 -   **LLM Integration**: Seamlessly communicates with a Llama/Ollama model for intelligent decision-making and command generation.
--   **Safe Command Execution**: Implements a robust command execution mechanism with validation and potential sandboxing to prevent malicious or accidental system compromise.
+-   **Safe Command Execution**: Implements a robust command execution mechanism with validation and optional confirmation/auto-confirm to prevent malicious or accidental system compromise.
+-   **Shell Passthrough**: Provides local commands like `:shell` for direct interaction with the allowed command set without LLM involvement.
 -   **Orchestration**: Manages the flow of interaction, from user input to LLM processing, command execution, and result feedback.
 -   **Modular Design**: Structured into clear modules for LLM interaction, command handling, and core assistant logic.
 
@@ -50,6 +51,15 @@ Ensure `LLM_API_URL` points to your running Llama/Ollama instance.
 ```bash
 python assistant.py [your_initial_command_or_query]
 ```
+
+While running, you can use Flowin's built-in controls to streamline the workflow:
+
+- `:help` – list available controls.
+- `:shell <cmd>` – run an allowed command immediately, bypassing the LLM.
+- `:auto on/off` – enable or disable auto-confirmation for LLM-suggested commands.
+- `:auto` – check whether auto-confirm is currently enabled.
+
+When a suggested command requires confirmation, you can press `a` instead of `y` to enable auto-confirm for the rest of the session (commands will run without additional prompts).
 
 ## Project Structure
 
